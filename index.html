@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCSC S5A Mathematics - Chapter 3 Quiz Interactive Debrief</title>
+<style>
+  :root {
+    --navy: #1e293b;
+    --indigo: #3730a3;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --green-border: #86efac;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-border: #fca5a5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-border: #fcd34d;
+    --purple: #7e22ce;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-600: #475569;
+    --slate-800: #1e293b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-800);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .school-badge {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 700;
+  }
+  header h1 { font-size: 1.4rem; margin-top: 0.15rem; }
+  .mode-tabs { display: flex; gap: 0.5rem; }
+  .mode-btn {
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.18s;
+  }
+  .mode-btn:hover { background: rgba(255,255,255,0.2); }
+  .mode-btn.active {
+    background: #fff;
+    color: #1e3a8a;
+    border-color: #fff;
+  }
+
+  main { max-width: 1220px; margin: 1.5rem auto; padding: 0 1.25rem 3rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 1.35rem;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+    margin-bottom: 1.25rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 1.35rem;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+
+  h2 { font-size: 1.25rem; margin: 0.4rem 0 0.65rem; color: var(--navy); }
+  h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--navy); }
+
+  .canvas-wrap {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 0.6rem;
+    position: relative;
+  }
+  canvas {
+    width: 100%;
+    height: 360px;
+    display: block;
+    border-radius: 6px;
+    background: #fcfdff;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--slate-600);
+    padding: 0.35rem 0.5rem;
+    background: var(--slate-50);
+    border-radius: 6px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .swatch { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 0.75rem;
+    background: var(--slate-100);
+    border-radius: 8px;
+  }
+  .btn {
+    padding: 0.48rem 0.9rem;
+    border-radius: 7px;
+    border: 1px solid var(--slate-200);
+    background: #fff;
+    color: var(--slate-800);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--slate-50); border-color: #94a3b8; }
+  .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-alt { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .btn-alt:hover { background: #4338ca; }
+  .btn-danger { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .btn-danger.active { background: var(--red); color: #fff; }
+
+  input[type="range"] { flex: 1; min-width: 130px; accent-color: var(--blue); cursor: pointer; }
+
+  .callout {
+    border-radius: 9px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.92rem;
+  }
+  .callout-mistake { background: var(--red-bg); border-left: 4px solid var(--red); }
+  .callout-correct { background: var(--green-bg); border-left: 4px solid var(--green); }
+  .callout-tip { background: var(--amber-bg); border-left: 4px solid var(--amber); }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.04em;
+  }
+  .math i { font-style: italic; }
+
+  /* Question Selector Bar */
+  .q-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+  .q-pill {
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--slate-200);
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--slate-600);
+  }
+  .q-pill:hover { border-color: var(--blue); color: var(--blue); }
+  .q-pill.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  /* Step-by-step boxes */
+  .step-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.75rem; }
+  .step-item {
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 0.75rem 0.95rem;
+    background: var(--slate-50);
+    display: none;
+  }
+  .step-item.visible {
+    display: block;
+    animation: fadeIn 0.24s ease-out;
+  }
+  .step-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.3rem;
+  }
+  .phase-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 0.08rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.74rem;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  table.tracker {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.65rem;
+    font-size: 0.86rem;
+  }
+  table.tracker th, table.tracker td {
+    border: 1px solid var(--slate-200);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+  }
+  table.tracker th { background: var(--slate-100); font-weight: 700; }
+
+  /* Modal Pop-up for Alternative Solutions */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    max-width: 640px;
+    width: 100%;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    position: relative;
+    max-height: 88vh;
+    overflow-y: auto;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border: none;
+    background: var(--slate-100);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--slate-600);
+  }
+  .modal-close:hover { background: var(--slate-200); color: #000; }
+  .modal-body p { margin-bottom: 0.7rem; }
+  .formula-block {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin: 0.5rem 0;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.05rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="school-badge">Cheung Chuk Shan College &bull; 2026-2027 S5A Mathematics</div>
+      <h1>Chapter 3 Quiz: Common Mistakes &amp; Animated Solution Explorer</h1>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-btn active" id="tab-spotlight" onclick="switchMode('spotlight')">
+        Spotlight: Missing Bracket f(-(x-8))
+      </button>
+      <button class="mode-btn" id="tab-questions" onclick="switchMode('questions')">
+        All 10 Quiz Questions (MC &amp; Sec B)
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ========================================================= -->
+  <!-- PANEL 1: SPOTLIGHT INTERACTIVE LAB ON f(-(x-8)) vs f(-x-8) -->
+  <!-- ========================================================= -->
+  <section class="panel active" id="panel-spotlight">
+    <div class="card">
+      <span class="badge badge-red">Key Mistake Spotlight</span>
+      <h2>Why Writing <span class="math"><i>f</i>(&minus;<i>x</i> &minus; 8)</span> Instead of <span class="math"><i>f</i>(&minus;(<i>x</i> &minus; 8))</span> Moves the Graph the Wrong Way</h2>
+      <p style="color:var(--slate-600); font-size:0.94rem;">
+        Observed in <strong>Section B Q2(a)</strong> and <strong>Q5(b)</strong>: when a graph is first reflected across the <span class="math"><i>y</i></span>-axis to become <span class="math"><i>y</i> = <i>f</i>(&minus;<i>x</i>)</span> and then translated to the right by <span class="math">8</span> units, replacing <span class="math"><i>x</i></span> requires brackets around <span class="math">(<i>x</i> &minus; 8)</span>. Use the animation below to watch both curves move in opposite directions!
+      </p>
+
+      <div class="controls" style="margin-bottom: 1rem;">
+        <strong>Choose Function:</strong>
+        <button class="btn btn-primary" id="spot-fn-log" onclick="setSpotFn('log')">
+          Sec B Q2(a): f(x) = log&#8322; x
+        </button>
+        <button class="btn" id="spot-fn-quad" onclick="setSpotFn('quad')">
+          Sec B Q5(b): f(x) = 2(x &minus; 6)&sup2; + 6
+        </button>
+        <button class="btn btn-alt" style="margin-left:auto;" onclick="openSpotAltModal()">
+          Alternative Thinking (Pop-up)
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="canvas-wrap">
+            <canvas id="spotCanvas"></canvas>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#94a3b8;"></span> 1. Original y = f(x)</span>
+              <span class="legend-item"><span class="swatch" style="background:#7e22ce;"></span> 2. Reflected y = f(&minus;x)</span>
+              <span class="legend-item"><span class="swatch" style="background:#15803d;"></span> 3A. Correct: f(&minus;(x &minus; d))</span>
+              <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span> 3B. Mistake: f(&minus;x &minus; d)</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="btn btn-primary" id="spotPlayBtn" onclick="playSpotAnimation()">&#9654; Animate Reflection + Shift</button>
+            <label style="font-size:0.84rem; font-weight:600;">Shift d = <span id="spotShiftVal">8.0</span></label>
+            <input type="range" id="spotSlider" min="0" max="8" step="0.1" value="8" oninput="onSpotSlider(this.value)">
+          </div>
+        </div>
+
+        <div>
+          <div class="callout callout-mistake">
+            <h3>Student Mistake: Omitting Brackets</h3>
+            <p>
+              Starting from <span class="math"><i>y</i> = <i>f</i>(&minus;<i>x</i>)</span>, students append "<span class="math">&minus; 8</span>" directly onto <span class="math">&minus;<i>x</i></span> to write
+              <span class="math"><i>f</i>(&minus;<i>x</i> &minus; 8)</span>. Factoring out the minus sign gives:
+            </p>
+            <div class="formula-block">
+              <i>f</i>(&minus;<i>x</i> &minus; 8) = <i>f</i>(&minus;(<i>x</i> + 8))
+            </div>
+            <p>
+              Because of <span class="math">(<i>x</i> + 8)</span> inside the minus sign, the reflected purple curve translates <strong>LEFT by 8 units</strong> instead of right!
+            </p>
+          </div>
+
+          <div class="callout callout-correct">
+            <h3>Correct Rule: Replace the Symbol <span class="math"><i>x</i></span> Itself in Brackets</h3>
+            <p>
+              Every horizontal translation replaces the variable <span class="math"><i>x</i></span> alone by <span class="math">(<i>x</i> &minus; 8)</span>:
+            </p>
+            <div class="formula-block">
+              <i>y</i> = <i>f</i>(&minus;<i>x</i>) &rarr; <i>y</i> = <i>f</i>(&minus;(<i>x</i> &minus; 8)) = <i>f</i>(8 &minus; <i>x</i>)
+            </div>
+          </div>
+
+          <h3>Dynamic Input-Tracker (<span id="spotTrackerTitle">Tracking x-intercept where f(input) = f(1) = 0</span>)</h3>
+          <table class="tracker" id="spotTrackerTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 2: ALL 10 QUIZ QUESTIONS EXPLORER                   -->
+  <!-- ========================================================= -->
+  <section class="panel" id="panel-questions">
+    <div class="q-nav" id="qNav"></div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.5rem;">
+        <div>
+          <span class="badge badge-blue" id="qSectionBadge">Section A</span>
+        </div>
+        <button class="btn btn-alt" onclick="openQuestionAltModal()">
+          &#10024; View Alternative Solution (Pop-up)
+        </button>
+      </div>
+
+      <h2 id="qTitle">Question Title</h2>
+      <div id="qPrompt" style="margin-bottom:1rem; padding:0.85rem 1rem; background:var(--slate-50); border-radius:8px; border:1px solid var(--slate-200);"></div>
+
+      <div class="grid-2">
+        <!-- Left column: Interactive Visualization -->
+        <div>
+          <div class="canvas-wrap">
+            <canvas id="qCanvas"></canvas>
+            <div class="legend" id="qLegend"></div>
+          </div>
+          <div class="controls" id="qVisControls"></div>
+        </div>
+
+        <!-- Right column: Common Mistakes & Step-by-Step Syllabus Solution -->
+        <div>
+          <div class="callout callout-mistake">
+            <h3>Common Student Mistakes Found</h3>
+            <div id="qMistakeText"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.75rem;">
+            <h3 style="margin:0;">Step-by-Step In-Syllabus Solution</h3>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn btn-primary" id="nextStepBtn" onclick="revealNextStep()">Reveal Next Step</button>
+              <button class="btn" onclick="revealAllSteps()">Show All</button>
+              <button class="btn" onclick="resetSteps()">Reset</button>
+            </div>
+          </div>
+          <div class="step-list" id="qSteps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================================= -->
+<!-- POP-UP MODAL FOR ALTERNATIVE SOLUTIONS                    -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" id="altModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="closeModal()" title="Close">&times;</button>
+    <span class="badge badge-blue">Alternative HKDSE Approach</span>
+    <h2 id="modalTitle" style="margin-top:0.45rem;">Alternative Solution</h2>
+    <div class="modal-body" id="modalBody" style="margin-top:0.75rem;"></div>
+    <div style="margin-top:1.15rem; text-align:right;">
+      <button class="btn btn-primary" onclick="closeModal()">Got It</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   PLOTTER UTILITY (HiDPI HTML5 Canvas with optional Equal Aspect Ratio)
+   ========================================================================= */
+function setupPlot(canvas, xMin, xMax, yMin, yMax, equalAspect) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width || 540;
+  const h = rect.height || 360;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 42, r: 22, t: 20, b: 32 };
+  let pw = w - pad.l - pad.r;
+  let ph = h - pad.t - pad.b;
+
+  if (equalAspect) {
+    const scale = Math.min(pw / (xMax - xMin), ph / (yMax - yMin));
+    const cx = (xMin + xMax) / 2;
+    const cy = (yMin + yMax) / 2;
+    xMin = cx - (pw / scale) / 2;
+    xMax = cx + (pw / scale) / 2;
+    yMin = cy - (ph / scale) / 2;
+    yMax = cy + (ph / scale) / 2;
+  }
+
+  const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+  const toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * ph;
+
+  return { ctx, w, h, pad, pw, ph, toX, toY, xMin, xMax, yMin, yMax };
+}
+
+function drawGridAndAxes(p, xStep, yStep, xUnitSuffix) {
+  const { ctx, pad, pw, ph, toX, toY, xMin, xMax, yMin, yMax } = p;
+  ctx.save();
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  ctx.font = '11px sans-serif';
+  ctx.fillStyle = '#64748b';
+
+  const startX = Math.ceil(xMin / xStep) * xStep;
+  for (let x = startX; x <= xMax + 1e-9; x += xStep) {
+    const px = toX(x);
+    ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+    if (Math.abs(x) > 1e-6) {
+      const lbl = (Math.round(x * 100) / 100) + (xUnitSuffix || '');
+      ctx.textAlign = 'center';
+      ctx.fillText(lbl, px, Math.min(Math.max(toY(0) + 14, pad.t + 12), pad.t + ph + 15));
+    }
+  }
+
+  const startY = Math.ceil(yMin / yStep) * yStep;
+  for (let y = startY; y <= yMax + 1e-9; y += yStep) {
+    const py = toY(y);
+    ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+    if (Math.abs(y) > 1e-6) {
+      ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(y * 100) / 100), Math.min(Math.max(toX(0) - 6, pad.l - 5), pad.l + pw - 4), py + 4);
+    }
+  }
+
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1.6;
+  if (yMin <= 0 && yMax >= 0) {
+    const y0 = toY(0);
+    ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(pad.l + pw, y0); ctx.stroke();
+  }
+  if (xMin <= 0 && xMax >= 0) {
+    const x0 = toX(0);
+    ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t + ph); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function plotCurve(p, fn, color, width, dash, domainMin, domainMax) {
+  const { ctx, pad, pw, ph, toX, toY, xMin, xMax, yMin, yMax } = p;
+  const a = domainMin !== undefined ? Math.max(xMin, domainMin) : xMin;
+  const b = domainMax !== undefined ? Math.min(xMax, domainMax) : xMax;
+  if (a >= b) return;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pad.l, pad.t, pw, ph);
+  ctx.clip();
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width || 2.4;
+  ctx.setLineDash(dash || []);
+  ctx.beginPath();
+
+  const N = 360;
+  let penDown = false;
+  let prevY = null;
+  for (let i = 0; i <= N; i++) {
+    const x = a + ((b - a) * i) / N;
+    const y = fn(x);
+    if (!Number.isFinite(y) || Math.abs(y) > 1e4) {
+      penDown = false;
+      prevY = null;
+      continue;
+    }
+    if (prevY !== null && Math.abs(y - prevY) > (yMax - yMin) * 0.85) {
+      penDown = false;
+    }
+    const px = toX(x), py = toY(y);
+    if (!penDown) { ctx.moveTo(px, py); penDown = true; }
+    else { ctx.lineTo(px, py); }
+    prevY = y;
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPoint(p, x, y, color, label, offsetX, offsetY) {
+  const { ctx, toX, toY } = p;
+  const px = toX(x), py = toY(y);
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  if (label) {
+    ctx.font = 'bold 11.5px sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(label, px + (offsetX !== undefined ? offsetX : 7), py + (offsetY !== undefined ? offsetY : -7));
+  }
+  ctx.restore();
+}
+
+function drawVLine(p, x, color, dash, label) {
+  const { ctx, pad, ph, toX } = p;
+  const px = toX(x);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash(dash || [5, 5]);
+  ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+  if (label) {
+    ctx.setLineDash([]);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(label, px + 5, pad.t + 14);
+  }
+  ctx.restore();
+}
+
+function drawHLine(p, y, color, dash, label) {
+  const { ctx, pad, pw, toY } = p;
+  const py = toY(y);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.8;
+  ctx.setLineDash(dash || []);
+  ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+  if (label) {
+    ctx.setLineDash([]);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(label, pad.l + pw - 68, py - 6);
+  }
+  ctx.restore();
+}
+
+/* =========================================================================
+   MODE SWITCHING & MODAL LOGIC
+   ========================================================================= */
+function switchMode(mode) {
+  document.getElementById('tab-spotlight').classList.toggle('active', mode === 'spotlight');
+  document.getElementById('tab-questions').classList.toggle('active', mode === 'questions');
+  document.getElementById('panel-spotlight').classList.toggle('active', mode === 'spotlight');
+  document.getElementById('panel-questions').classList.toggle('active', mode === 'questions');
+  if (mode === 'spotlight') renderSpotlight();
+  else renderCurrentQuestionCanvas();
+}
+
+function openModal(title, htmlContent) {
+  document.getElementById('modalTitle').innerHTML = title;
+  document.getElementById('modalBody').innerHTML = htmlContent;
+  document.getElementById('altModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('altModal').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* =========================================================================
+   SPOTLIGHT MODULE: f(-(x - d)) vs f(-x - d)
+   ========================================================================= */
+let spotFnType = 'log';
+let spotD = 8.0;
+let spotReflectProgress = 1.0;
+let spotAnimId = null;
+
+function setSpotFn(type) {
+  spotFnType = type;
+  document.getElementById('spot-fn-log').classList.toggle('btn-primary', type === 'log');
+  document.getElementById('spot-fn-quad').classList.toggle('btn-primary', type === 'quad');
+  renderSpotlight();
+}
+
+function onSpotSlider(val) {
+  if (spotAnimId) { cancelAnimationFrame(spotAnimId); spotAnimId = null; }
+  spotReflectProgress = 1.0;
+  spotD = parseFloat(val);
+  document.getElementById('spotShiftVal').textContent = spotD.toFixed(1);
+  renderSpotlight();
+}
+
+function playSpotAnimation() {
+  if (spotAnimId) cancelAnimationFrame(spotAnimId);
+  const start = performance.now();
+  const reflectDur = 900;
+  const pauseDur = 350;
+  const shiftDur = 1800;
+
+  function frame(now) {
+    const t = now - start;
+    if (t < reflectDur) {
+      spotReflectProgress = t / reflectDur;
+      spotD = 0;
+    } else if (t < reflectDur + pauseDur) {
+      spotReflectProgress = 1;
+      spotD = 0;
+    } else if (t < reflectDur + pauseDur + shiftDur) {
+      spotReflectProgress = 1;
+      const u = (t - reflectDur - pauseDur) / shiftDur;
+      const ease = 1 - Math.pow(1 - u, 3);
+      spotD = 8 * ease;
+    } else {
+      spotReflectProgress = 1;
+      spotD = 8;
+      document.getElementById('spotSlider').value = 8;
+      document.getElementById('spotShiftVal').textContent = '8.0';
+      renderSpotlight();
+      spotAnimId = null;
+      return;
+    }
+    document.getElementById('spotSlider').value = spotD;
+    document.getElementById('spotShiftVal').textContent = spotD.toFixed(1);
+    renderSpotlight();
+    spotAnimId = requestAnimationFrame(frame);
+  }
+  spotAnimId = requestAnimationFrame(frame);
+}
+
+function renderSpotlight() {
+  const canvas = document.getElementById('spotCanvas');
+  if (!canvas || canvas.offsetParent === null) return;
+  const d = spotD;
+
+  if (spotFnType === 'log') {
+    const p = setupPlot(canvas, -12, 10, -3, 4, false);
+    drawGridAndAxes(p, 2, 1);
+
+    // 1. Original f(x) = log2(x)
+    plotCurve(p, x => Math.log2(x), '#94a3b8', 2, [4, 4], 0.03, 10);
+    drawPoint(p, 1, 0, '#64748b', '(1, 0)', 5, 14);
+
+    // 2. Animated reflection morphing x -> (1 - 2*spotReflectProgress)*x
+    const sign = 1 - 2 * spotReflectProgress;
+    if (Math.abs(sign) > 0.08) {
+      if (sign > 0) plotCurve(p, x => Math.log2(x / sign), '#7e22ce', 2.2, [2, 2], 0.03, 10);
+      else plotCurve(p, x => Math.log2(x / sign), '#7e22ce', 2.2, [2, 2], -12, -0.03);
+    }
+    if (spotReflectProgress >= 0.99) {
+      drawPoint(p, -1, 0, '#7e22ce', '(-1, 0)', -44, -8);
+    }
+
+    if (spotReflectProgress >= 0.99 && d > 0.01) {
+      // Correct: log2(-(x - d)) = log2(d - x), domain x < d
+      drawVLine(p, d, '#15803d', [5, 4], 'Domain: x < ' + d.toFixed(1));
+      plotCurve(p, x => Math.log2(d - x), '#15803d', 2.8, [], -12, d - 0.03);
+      drawPoint(p, -1 + d, 0, '#15803d', '(' + (-1 + d).toFixed(1) + ', 0)', 6, -8);
+
+      // Mistake: log2(-x - d), domain x < -d
+      drawVLine(p, -d, '#dc2626', [4, 4], 'Wrong: x < ' + (-d).toFixed(1));
+      plotCurve(p, x => Math.log2(-x - d), '#dc2626', 2.4, [6, 4], -12, -d - 0.03);
+      drawPoint(p, -1 - d, 0, '#dc2626', '(' + (-1 - d).toFixed(1) + ', 0)', -54, 15);
+    }
+
+    document.getElementById('spotTrackerTitle').textContent =
+      'Tracking x-intercept where log\u2082(input) = log\u2082(1) = 0';
+    const xCorr = (-1 + d).toFixed(1);
+    const xWrong = (-1 - d).toFixed(1);
+    document.getElementById('spotTrackerTable').innerHTML = `
+      <tr><th>Stage / Formula</th><th>Condition for Inner Input = 1</th><th>Tracked Point</th></tr>
+      <tr><td>1. Original <span class="math"><i>y</i> = log<sub>2</sub> <i>x</i></span></td><td><span class="math"><i>x</i> = 1</span></td><td><span class="math">(1, 0)</span></td></tr>
+      <tr><td>2. Reflect in y-axis <span class="math"><i>y</i> = log<sub>2</sub>(&minus;<i>x</i>)</span></td><td><span class="math">&minus;<i>x</i> = 1 &rArr; <i>x</i> = &minus;1</span></td><td><span class="math">(&minus;1, 0)</span></td></tr>
+      <tr style="background:#f0fdf4;"><td><strong>3A. Correct</strong> <span class="math">log<sub>2</sub>(&minus;(<i>x</i> &minus; ${d.toFixed(1)}))</span></td><td><span class="math">&minus;(<i>x</i> &minus; ${d.toFixed(1)}) = 1 &rArr; <i>x</i> = ${xCorr}</span></td><td><strong>(${xCorr}, 0) [Right!]</strong></td></tr>
+      <tr style="background:#fef2f2;"><td><strong>3B. Mistake</strong> <span class="math">log<sub>2</sub>(&minus;<i>x</i> &minus; ${d.toFixed(1)})</span></td><td><span class="math">&minus;<i>x</i> &minus; ${d.toFixed(1)} = 1 &rArr; <i>x</i> = ${xWrong}</span></td><td><strong>(${xWrong}, 0) [Left!]</strong></td></tr>
+    `;
+  } else {
+    // Quadratic f(x) = 2(x - 6)^2 + 6 from Section B Q5 with k = 3
+    const p = setupPlot(canvas, -17, 10, -1, 18, false);
+    drawGridAndAxes(p, 3, 3);
+
+    plotCurve(p, x => 2 * Math.pow(x - 6, 2) + 6, '#94a3b8', 2, [4, 4]);
+    drawPoint(p, 6, 6, '#64748b', 'P(6, 6)', 6, 13);
+
+    const vRefX = 6 * (1 - 2 * spotReflectProgress);
+    plotCurve(p, x => 2 * Math.pow(x - vRefX, 2) + 6, '#7e22ce', 2.2, [2, 2]);
+    if (spotReflectProgress >= 0.99) {
+      drawPoint(p, -6, 6, '#7e22ce', '(-6, 6)', -44, -8);
+    }
+
+    if (spotReflectProgress >= 0.99 && d > 0.01) {
+      // Correct: 2(-(x - d) - 6)^2 + 6 => vertex (-6 + d, 6)
+      plotCurve(p, x => 2 * Math.pow(-(x - d) - 6, 2) + 6, '#15803d', 2.8, []);
+      drawPoint(p, -6 + d, 6, '#15803d', 'Q(' + (-6 + d).toFixed(1) + ', 6)', 5, -9);
+
+      // Mistake: 2(-x - d - 6)^2 + 6 => vertex (-6 - d, 6)
+      plotCurve(p, x => 2 * Math.pow(-x - d - 6, 2) + 6, '#dc2626', 2.4, [6, 4]);
+      drawPoint(p, -6 - d, 6, '#dc2626', 'Wrong(' + (-6 - d).toFixed(1) + ', 6)', -36, 15);
+    }
+
+    document.getElementById('spotTrackerTitle').textContent =
+      'Tracking Vertex where Squared Term = 0 (Sec B Q5 with k = 3)';
+    const xCorr = (-6 + d).toFixed(1);
+    const xWrong = (-6 - d).toFixed(1);
+    document.getElementById('spotTrackerTable').innerHTML = `
+      <tr><th>Stage / Formula</th><th>Condition for Inner Input = 6</th><th>Vertex</th></tr>
+      <tr><td>1. Original <span class="math">2(<i>x</i> &minus; 6)<sup>2</sup> + 6</span></td><td><span class="math"><i>x</i> = 6</span></td><td><span class="math">P(6, 6)</span></td></tr>
+      <tr><td>2. Reflect in y-axis <span class="math">2(&minus;<i>x</i> &minus; 6)<sup>2</sup> + 6</span></td><td><span class="math">&minus;<i>x</i> = 6 &rArr; <i>x</i> = &minus;6</span></td><td><span class="math">(&minus;6, 6)</span></td></tr>
+      <tr style="background:#f0fdf4;"><td><strong>3A. Correct</strong> <span class="math">2(&minus;(<i>x</i> &minus; ${d.toFixed(1)}) &minus; 6)<sup>2</sup> + 6</span></td><td><span class="math">&minus;(<i>x</i> &minus; ${d.toFixed(1)}) = 6 &rArr; <i>x</i> = ${xCorr}</span></td><td><strong>Q(${xCorr}, 6) [Right!]</strong></td></tr>
+      <tr style="background:#fef2f2;"><td><strong>3B. Mistake</strong> <span class="math">2(&minus;<i>x</i> &minus; ${d.toFixed(1)} &minus; 6)<sup>2</sup> + 6</span></td><td><span class="math">&minus;<i>x</i> &minus; ${d.toFixed(1)} = 6 &rArr; <i>x</i> = ${xWrong}</span></td><td><strong>(${xWrong}, 6) [Left!]</strong></td></tr>
+    `;
+  }
+}
+
+function openSpotAltModal() {
+  openModal(
+    'Alternative Ways to Avoid the Missing-Bracket Mistake',
+    `
+    <p><strong>Method 1: Intermediate Function Naming (Zero Bracket Confusion)</strong></p>
+    <p>Define an intermediate function <span class="math"><i>r</i>(<i>x</i>)</span> for the first transformation so you never substitute into <span class="math">&minus;<i>x</i></span> mentally:</p>
+    <div class="formula-block">
+      Step 1 (Reflect in y-axis): Let <i>r</i>(<i>x</i>) = <i>f</i>(&minus;<i>x</i>) = log<sub>2</sub>(&minus;<i>x</i>)<br>
+      Step 2 (Right by 8): <i>g</i>(<i>x</i>) = <i>r</i>(<i>x</i> &minus; 8) = log<sub>2</sub>(&minus;(<i>x</i> &minus; 8)) = log<sub>2</sub>(8 &minus; <i>x</i>)
+    </div>
+    <p><strong>Method 2: Equivalent Reversed Order + Quick Point Check</strong></p>
+    <p>If you translate <strong>left</strong> by <span class="math">8</span> units first (<span class="math"><i>y</i> = <i>f</i>(<i>x</i> + 8)</span>) and <em>then</em> reflect across the <span class="math"><i>y</i></span>-axis (replacing <span class="math"><i>x</i></span> by <span class="math">&minus;<i>x</i></span>), you also get <span class="math"><i>f</i>(&minus;<i>x</i> + 8) = <i>f</i>(8 &minus; <i>x</i>)</span>! Testing a single point such as <span class="math">(1, 0) &rarr; (&minus;1, 0) &rarr; (7, 0)</span> immediately confirms your final formula.</p>
+    `
+  );
+}
+
+/* =========================================================================
+   QUESTION BANK DATA (MC Q1-Q5 & SECTION B Q1-Q5)
+   ========================================================================= */
+const QUESTIONS = [
+  {
+    id: 'mc1', label: 'MC Q1', section: 'Section A: Multiple Choice',
+    title: 'MC Q1: Linear Reflection & Vertical Translation',
+    prompt: `The graph of the linear function <span class="math"><i>f</i>(<i>x</i>) = 4 &minus; 2<i>x</i></span> is reflected with respect to the <span class="math"><i>y</i></span>-axis and then translated upwards by <span class="math">2</span> units to become the graph of <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>. Find the <span class="math"><i>x</i></span>-intercept of the graph of <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>.<br><strong>Options:</strong> A. &minus;3 &nbsp;&bull;&nbsp; B. &minus;1 &nbsp;&bull;&nbsp; C. 1 &nbsp;&bull;&nbsp; D. 3`,
+    mistake: `<p><strong>1. Wrong Axis Reflection (Distractor C):</strong> Computing <span class="math">&minus;<i>f</i>(<i>x</i>) = &minus;4 + 2<i>x</i></span> (reflection in <span class="math"><i>x</i></span>-axis) + 2 = <span class="math">2<i>x</i> &minus; 2</span>, giving <span class="math"><i>x</i> = 1</span>.<br><strong>2. Sign Slip (Distractor B/D):</strong> Subtracting 2 instead of adding 2 (<span class="math"><i>x</i> = &minus;1</span>) or forgetting the reflection (<span class="math"><i>x</i> = 3</span>).</p>`,
+    steps: [
+      { tag: 'Step 1', phase: 'Reflection', html: `Reflect <span class="math"><i>y</i> = 4 &minus; 2<i>x</i></span> across the <span class="math"><i>y</i></span>-axis by replacing <span class="math"><i>x</i></span> with <span class="math">&minus;<i>x</i></span>:<div class="formula-block"><i>y</i> = 4 &minus; 2(&minus;<i>x</i>) = 2<i>x</i> + 4</div>` },
+      { tag: 'Step 2', phase: 'Translation', html: `Translate upwards by <span class="math">2</span> units by adding <span class="math">2</span>:<div class="formula-block"><i>g</i>(<i>x</i>) = (2<i>x</i> + 4) + 2 = 2<i>x</i> + 6</div>` },
+      { tag: 'Step 3', phase: 'Answer: A', html: `Set <span class="math"><i>g</i>(<i>x</i>) = 0</span> for the <span class="math"><i>x</i></span>-intercept: <span class="math">2<i>x</i> + 6 = 0 &rArr; <i>x</i> = &minus;3</span>. <strong>Correct Option: A</strong>.` }
+    ],
+    altTitle: 'MC Q1: Geometric Point & Slope Tracking',
+    altHtml: `<p>Instead of rewriting the equation, track the <span class="math"><i>x</i></span>-intercept and slope geometrically:</p>
+      <p>1. <span class="math"><i>f</i>(<i>x</i>) = &minus;2<i>x</i> + 4</span> has <span class="math"><i>x</i></span>-intercept <span class="math">(2, 0)</span> and slope <span class="math">&minus;2</span>.</p>
+      <p>2. Reflecting across the <span class="math"><i>y</i></span>-axis sends <span class="math">(2, 0) &rarr; (&minus;2, 0)</span> and flips the slope to <span class="math">+2</span>.</p>
+      <p>3. Translating up by <span class="math">2</span> units moves <span class="math">(&minus;2, 0) &rarr; (&minus;2, 2)</span>. With slope <span class="math">2</span> (<span class="math">&Delta;<i>y</i>/&Delta;<i>x</i> = 2/1</span>), moving down <span class="math">2</span> units to return to <span class="math"><i>y</i> = 0</span> shifts <span class="math"><i>x</i></span> left by <span class="math">1</span> unit to <span class="math">(&minus;3, 0)</span>.</p>`
+  },
+  {
+    id: 'mc2', label: 'MC Q2', section: 'Section A: Multiple Choice',
+    title: 'MC Q2: Logarithmic Inequality & Domain Restriction',
+    prompt: `The figure shows the graph of <span class="math"><i>y</i> = log<sub><i>a</i></sub> <i>x</i></span> (<span class="math"><i>a</i> &gt; 0, <i>a</i> &ne; 1</span>) and the horizontal line <span class="math"><i>y</i> = &minus;1</span> intersecting at <span class="math">(3, &minus;1)</span>. Find the range of values of <span class="math"><i>x</i></span> when <span class="math">log<sub><i>a</i></sub> <i>x</i> + 1 &gt; 0</span>.<br><strong>Options:</strong> A. <span class="math"><i>x</i> &lt; 3</span> &nbsp;&bull;&nbsp; B. <span class="math">0 &lt; <i>x</i> &lt; 3</span> &nbsp;&bull;&nbsp; C. <span class="math">1 &lt; <i>x</i> &lt; 3</span> &nbsp;&bull;&nbsp; D. <span class="math"><i>x</i> &gt; 3</span>`,
+    mistake: `<p><strong>1. Ignoring Logarithm Domain (Distractor A):</strong> Seeing the curve stay above <span class="math"><i>y</i> = &minus;1</span> to the left of <span class="math"><i>x</i> = 3</span> and writing <span class="math"><i>x</i> &lt; 3</span>, forgetting that <span class="math">log<sub><i>a</i></sub> <i>x</i></span> is only defined for <span class="math"><i>x</i> &gt; 0</span>!<br><strong>2. Stopping at x-intercept (Distractor C):</strong> Confusing <span class="math">log<sub><i>a</i></sub> <i>x</i> &gt; &minus;1</span> with <span class="math">&minus;1 &lt; log<sub><i>a</i></sub> <i>x</i> &lt; 0</span>.</p>`,
+    steps: [
+      { tag: 'Step 1', phase: 'Rewrite', html: `Rearrange the inequality to compare with the given horizontal line:<div class="formula-block">log<sub><i>a</i></sub> <i>x</i> + 1 &gt; 0 &hArr; log<sub><i>a</i></sub> <i>x</i> &gt; &minus;1</div>` },
+      { tag: 'Step 2', phase: 'Graphical Read', html: `We need the part of <span class="math"><i>y</i> = log<sub><i>a</i></sub> <i>x</i></span> lying strictly <strong>above</strong> <span class="math"><i>y</i> = &minus;1</span>, which lies to the left of <span class="math">(3, &minus;1)</span>, giving <span class="math"><i>x</i> &lt; 3</span>.` },
+      { tag: 'Step 3', phase: 'Answer: B', html: `Combine with the domain condition <span class="math"><i>x</i> &gt; 0</span> of <span class="math">log<sub><i>a</i></sub> <i>x</i></span>: <span class="math">0 &lt; <i>x</i> &lt; 3</span>. <strong>Correct Option: B</strong>.` }
+    ],
+    altTitle: 'MC Q2: Algebraic Solution by Finding Base a',
+    altHtml: `<p>Since <span class="math">(3, &minus;1)</span> lies on <span class="math"><i>y</i> = log<sub><i>a</i></sub> <i>x</i></span>, substitute <span class="math"><i>x</i> = 3, <i>y</i> = &minus;1</span>:</p>
+      <div class="formula-block">&minus;1 = log<sub><i>a</i></sub> 3 &rArr; <i>a</i><sup>&minus;1</sup> = 3 &rArr; <i>a</i> = 1/3</div>
+      <p>Now solve <span class="math">log<sub>1/3</sub> <i>x</i> &gt; &minus;1 = log<sub>1/3</sub> 3</span>. Because the base satisfies <span class="math">0 &lt; 1/3 &lt; 1</span>, the logarithmic function is strictly decreasing, so we reverse the inequality sign while enforcing <span class="math"><i>x</i> &gt; 0</span>:</p>
+      <div class="formula-block">0 &lt; <i>x</i> &lt; 3</div>`
+  },
+  {
+    id: 'mc3', label: 'MC Q3', section: 'Section A: Multiple Choice',
+    title: 'MC Q3: Exponential Laws & Equivalent Graph Transformations',
+    prompt: `Which of the following transformations applied to <span class="math"><i>y</i> = 5<sup><i>x</i></sup></span> can obtain <span class="math"><i>y</i> = 25(5<sup><i>x</i></sup>)</span>?<br>I. Translating to the left by 2 units<br>II. Enlarging to 25 times the original along the y-axis<br>III. Enlarging to 25 times the original along the x-axis<br><strong>Options:</strong> A. I only &nbsp;&bull;&nbsp; B. II only &nbsp;&bull;&nbsp; C. I and II only &nbsp;&bull;&nbsp; D. II and III only`,
+    mistake: `<p><strong>Missing Index Law Equivalence (Distractor B):</strong> Students spot vertical enlargement <span class="math">25(5<sup><i>x</i></sup>)</span> immediately (II), but forget that <span class="math">25 = 5<sup>2</sup></span> turns multiplication into an exponent shift <span class="math">5<sup><i>x</i>+2</sup></span> (I)!</p>`,
+    steps: [
+      { tag: 'Check I', phase: 'Valid', html: `Translating <span class="math"><i>y</i> = 5<sup><i>x</i></sup></span> left by 2 units replaces <span class="math"><i>x</i></span> by <span class="math"><i>x</i> + 2</span>: <span class="math"><i>y</i> = 5<sup><i>x</i>+2</sup> = 5<sup>2</sup> &middot; 5<sup><i>x</i></sup> = 25(5<sup><i>x</i></sup>)</span>. (I is correct.)` },
+      { tag: 'Check II', phase: 'Valid', html: `Enlarging to 25 times along the <span class="math"><i>y</i></span>-axis multiplies <span class="math"><i>y</i></span> by 25: <span class="math"><i>y</i> = 25(5<sup><i>x</i></sup>)</span>. (II is correct.)` },
+      { tag: 'Check III', phase: 'Answer: C', html: `Enlarging to 25 times along the <span class="math"><i>x</i></span>-axis gives <span class="math"><i>y</i> = 5<sup><i>x</i>/25</sup> &ne; 25(5<sup><i>x</i></sup>)</span>. Thus <strong>I and II only (Option C)</strong>.` }
+    ],
+    altTitle: 'MC Q3: Fast Coordinate Substitution Check',
+    altHtml: `<p>Check where points on <span class="math"><i>y</i> = 5<sup><i>x</i></sup></span> must land to satisfy <span class="math"><i>y</i> = 25(5<sup><i>x</i></sup>)</span> (which passes through <span class="math">(&minus;2, 1)</span> and <span class="math">(0, 25)</span>):</p>
+      <p>&bull; <strong>Statement I:</strong> <span class="math">(0, 1)</span> shifted left by 2 lands at <span class="math">(&minus;2, 1)</span>; check <span class="math">25(5<sup>&minus;2</sup>) = 1</span>. Matches!</p>
+      <p>&bull; <strong>Statement II:</strong> <span class="math">(0, 1)</span> enlarged vertically by 25 lands at <span class="math">(0, 25)</span>; check <span class="math">25(5<sup>0</sup>) = 25</span>. Matches!</p>
+      <p>&bull; <strong>Statement III:</strong> <span class="math">(0, 1)</span> enlarged horizontally by 25 stays at <span class="math">(0, 1) &ne; (0, 25)</span>. Eliminated!</p>`
+  },
+  {
+    id: 'mc4', label: 'MC Q4', section: 'Section A: Multiple Choice',
+    title: 'MC Q4: Cosine Period Scaling & Phase Shift',
+    prompt: `Let <span class="math"><i>k</i> &gt; 0</span> and <span class="math">&minus;90&deg; &lt; &theta; &lt; 90&deg;</span>. The graph of <span class="math"><i>y</i> = cos(<i>kx</i>&deg; + &theta;)</span> cuts the <span class="math"><i>x</i></span>-axis downwards at <span class="math"><i>x</i> = 120</span> and upwards at <span class="math"><i>x</i> = 480</span>.<br><strong>Options:</strong> A. <span class="math"><i>k</i> = 1/2, &theta; = &minus;30&deg;</span> &nbsp;&bull;&nbsp; B. <span class="math"><i>k</i> = 1/2, &theta; = 30&deg;</span> &nbsp;&bull;&nbsp; C. <span class="math"><i>k</i> = 2, &theta; = &minus;30&deg;</span> &nbsp;&bull;&nbsp; D. <span class="math"><i>k</i> = 2, &theta; = 30&deg;</span>`,
+    mistake: `<p><strong>1. Half-Period vs Full-Period Trap:</strong> Treating <span class="math">480 &minus; 120 = 360</span> as a full period, or writing <span class="math"><i>k</i> = 720/360 = 2</span> instead of <span class="math">360/720 = 1/2</span>.<br><strong>2. Phase Sign Error (Distractor A):</strong> Seeing the intercept at 120 instead of 180 (shift left by 60) and writing <span class="math">&theta; = &minus;30&deg;</span>.</p>`,
+    steps: [
+      { tag: 'Step 1', phase: 'Period & k', html: `Adjacent <span class="math"><i>x</i></span>-intercepts span <strong>half a period</strong>: <span class="math">480&deg; &minus; 120&deg; = 360&deg; &rArr;</span> Period <span class="math">= 720&deg;</span>. Since <span class="math">360&deg;/<i>k</i> = 720&deg;</span>, we get <span class="math"><i>k</i> = 1/2</span>.` },
+      { tag: 'Step 2', phase: 'Phase Angle', html: `At <span class="math"><i>x</i> = 120</span>, the cosine curve crosses <span class="math"><i>y</i> = 0</span> going <strong>downwards</strong>, corresponding to angle <span class="math">90&deg;</span>:<div class="formula-block">(1/2)(120&deg;) + &theta; = 90&deg; &rArr; 60&deg; + &theta; = 90&deg; &rArr; &theta; = 30&deg;</div>` },
+      { tag: 'Step 3', phase: 'Answer: B', html: `Both <span class="math"><i>k</i> = 1/2 &gt; 0</span> and <span class="math">&theta; = 30&deg;</span> (<span class="math">&minus;90&deg; &lt; &theta; &lt; 90&deg;</span>) hold. <strong>Correct Option: B</strong>.` }
+    ],
+    altTitle: 'MC Q4: Rapid Elimination by Plugging in x = 120',
+    altHtml: `<p>Substitute <span class="math"><i>x</i> = 120</span> into all 4 options and require <span class="math"><i>y</i> = 0</span> with a <strong>downward</strong> crossing:</p>
+      <p>&bull; <strong>A:</strong> <span class="math">cos(60&deg; &minus; 30&deg;) = cos 30&deg; = &radic;3/2 &ne; 0</span> (Eliminated).</p>
+      <p>&bull; <strong>B:</strong> <span class="math">cos(60&deg; + 30&deg;) = cos 90&deg; = 0</span>, and at <span class="math">90&deg;</span> cosine is decreasing (Matches!).</p>
+      <p>&bull; <strong>C:</strong> <span class="math">cos(240&deg; &minus; 30&deg;) = cos 210&deg; = &minus;&radic;3/2 &ne; 0</span> (Eliminated).</p>
+      <p>&bull; <strong>D:</strong> <span class="math">cos(240&deg; + 30&deg;) = cos 270&deg; = 0</span>, where cosine crosses <em>upwards</em>, contradicting the graph (Eliminated).</p>`
+  },
+  {
+    id: 'mc5', label: 'MC Q5', section: 'Section A: Multiple Choice',
+    title: 'MC Q5: Intercepts of 2g(x) = -f(3x)',
+    prompt: `The graph of <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> cuts the <span class="math"><i>x</i></span>-axis at <span class="math">(&minus;6, 0)</span> and <span class="math">(12, 0)</span>, and cuts the <span class="math"><i>y</i></span>-axis at <span class="math">(0, &minus;8)</span>. If <span class="math">2<i>g</i>(<i>x</i>) = &minus;<i>f</i>(3<i>x</i>)</span>, find the <span class="math"><i>x</i></span>-intercepts and <span class="math"><i>y</i></span>-intercept of <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>.<br><strong>Options:</strong> A. &minus;18, 36; &minus;16 &nbsp;&bull;&nbsp; B. &minus;18, 36; 4 &nbsp;&bull;&nbsp; C. &minus;2, 4; &minus;4 &nbsp;&bull;&nbsp; D. &minus;2, 4; 4`,
+    mistake: `<p><strong>1. Multiplying x by 3 Instead of Dividing (Distractor A/B):</strong> Seeing <span class="math"><i>f</i>(3<i>x</i>)</span> and multiplying <span class="math">&minus;6, 12</span> by 3 to get <span class="math">&minus;18, 36</span>.<br><strong>2. Missing Minus Sign or Factor 2 (Distractor A/C):</strong> Forgetting to divide by 2 or forgetting the reflection across the <span class="math"><i>x</i></span>-axis.</p>`,
+    steps: [
+      { tag: 'Step 1', phase: 'Isolate g(x)', html: `Divide both sides by 2: <span class="math"><i>g</i>(<i>x</i>) = &minus;(1/2)<i>f</i>(3<i>x</i>)</span>.` },
+      { tag: 'Step 2', phase: 'x-intercepts', html: `Replacing <span class="math"><i>x</i></span> with <span class="math">3<i>x</i></span> reduces the graph to <span class="math">1/3</span> along the <span class="math"><i>x</i></span>-axis: <span class="math">&minus;6/3 = &minus;2</span> and <span class="math">12/3 = 4</span>.` },
+      { tag: 'Step 3', phase: 'Answer: D', html: `Multiplying <span class="math"><i>y</i></span> by <span class="math">&minus;1/2</span> maps <span class="math"><i>y</i></span>-intercept <span class="math">&minus;8</span> to <span class="math">(&minus;1/2)(&minus;8) = 4</span>. <strong>Correct Option: D</strong>.` }
+    ],
+    altTitle: 'MC Q5: Direct Equation Substitution',
+    altHtml: `<p>Given <span class="math"><i>f</i>(&minus;6) = 0</span>, <span class="math"><i>f</i>(12) = 0</span>, and <span class="math"><i>f</i>(0) = &minus;8</span>, plug directly into <span class="math">2<i>g</i>(<i>x</i>) = &minus;<i>f</i>(3<i>x</i>)</span>:</p>
+      <p><strong>1. Find y-intercept (<span class="math"><i>x</i> = 0</span>):</strong></p>
+      <div class="formula-block">2<i>g</i>(0) = &minus;<i>f</i>(3 &times; 0) = &minus;<i>f</i>(0) = &minus;(&minus;8) = 8 &rArr; <i>g</i>(0) = 4</div>
+      <p><strong>2. Find x-intercepts (<span class="math"><i>g</i>(<i>x</i>) = 0</span>):</strong></p>
+      <div class="formula-block">0 = &minus;<i>f</i>(3<i>x</i>) &rArr; 3<i>x</i> = &minus;6 or 3<i>x</i> = 12 &rArr; <i>x</i> = &minus;2 or <i>x</i> = 4</div>`
+  },
+  {
+    id: 'bq1', label: 'Sec B Q1', section: 'Section B: Conventional',
+    title: 'Section B Q1: Cubic Graph & Graphical Equation Solving',
+    prompt: `The figure shows the graph of <span class="math"><i>y</i> = <i>x</i><sup>3</sup> &minus; 3<i>x</i> + <i>k</i></span> passing through <span class="math">(0, 2)</span>, with turning points at <span class="math">(&minus;1, 4)</span> and <span class="math">(1, 0)</span>.<br>(a) Write down the value of <span class="math"><i>k</i></span>.<br>(b) By adding a suitable straight line on the given graph, solve <span class="math"><i>x</i><sup>3</sup> &minus; 3<i>x</i> &minus; 2 = 0</span>.<br>(c) Write down the range of values of <span class="math"><i>c</i></span> such that <span class="math"><i>x</i><sup>3</sup> &minus; 3<i>x</i> + <i>k</i> = <i>c</i></span> has three distinct real roots.`,
+    mistake: `<p><strong>1. Omitting the Straight Line in (b):</strong> Solving algebraically without drawing <span class="math"><i>y</i> = 4</span> on the given graph, or rearranging wrongly to draw <span class="math"><i>y</i> = &minus;4</span>.<br><strong>2. Inclusive Inequalities in (c):</strong> Writing <span class="math">0 &le; <i>c</i> &le; 4</span> (at <span class="math"><i>c</i> = 0</span> or <span class="math">4</span>, the horizontal line touches a turning point, giving only <strong>2</strong> distinct real roots!) or writing <span class="math">&minus;1 &lt; <i>c</i> &lt; 1</span>.</p>`,
+    steps: [
+      { tag: 'Part (a)', phase: 'y-intercept', html: `From the <span class="math"><i>y</i></span>-intercept <span class="math">(0, 2)</span>, substituting <span class="math"><i>x</i> = 0, <i>y</i> = 2</span> gives <span class="math"><i>k</i> = 2</span>.` },
+      { tag: 'Part (b) Line', phase: 'Rearrange & Draw', html: `Add 4 to both sides of <span class="math"><i>x</i><sup>3</sup> &minus; 3<i>x</i> &minus; 2 = 0</span> to match the plotted curve <span class="math"><i>y</i> = <i>x</i><sup>3</sup> &minus; 3<i>x</i> + 2</span>:<div class="formula-block"><i>x</i><sup>3</sup> &minus; 3<i>x</i> + 2 = 4</div>Draw the horizontal line <span class="math"><i>y</i> = 4</span> on the given graph.` },
+      { tag: 'Part (b) Roots', phase: 'Read Roots', html: `The line <span class="math"><i>y</i> = 4</span> touches the curve at <span class="math">(&minus;1, 4)</span> and cuts it at <span class="math">(2, 4)</span>, so <span class="math"><i>x</i> = &minus;1</span> or <span class="math">2</span>.` },
+      { tag: 'Part (c)', phase: 'Root Count', html: `For <span class="math"><i>y</i> = <i>c</i></span> to intersect <span class="math"><i>y</i> = <i>x</i><sup>3</sup> &minus; 3<i>x</i> + 2</span> at 3 distinct points, <span class="math"><i>c</i></span> must lie strictly between the turning-point <span class="math"><i>y</i></span>-values <span class="math">0</span> and <span class="math">4</span>: <span class="math">0 &lt; <i>c</i> &lt; 4</span>. (Drag the slider on the left to test!)` }
+    ],
+    altTitle: 'Sec B Q1: Algebraic Factor Theorem Verification',
+    altHtml: `<p><em>Note: Always draw <span class="math"><i>y</i> = 4</span> on the graph as instructed by the question, and then you can verify your graphical reading algebraically via the Factor Theorem:</em></p>
+      <p>Let <span class="math"><i>P</i>(<i>x</i>) = <i>x</i><sup>3</sup> &minus; 3<i>x</i> &minus; 2</span>. Testing <span class="math"><i>x</i> = &minus;1</span> gives <span class="math">(&minus;1)<sup>3</sup> &minus; 3(&minus;1) &minus; 2 = 0</span>. By division:</p>
+      <div class="formula-block"><i>x</i><sup>3</sup> &minus; 3<i>x</i> &minus; 2 = (<i>x</i> + 1)(<i>x</i><sup>2</sup> &minus; <i>x</i> &minus; 2) = (<i>x</i> + 1)<sup>2</sup>(<i>x</i> &minus; 2) = 0</div>
+      <p>Notice the squared factor <span class="math">(<i>x</i> + 1)<sup>2</sup></span> confirms geometrically why <span class="math"><i>y</i> = 4</span> touches the cubic at <span class="math"><i>x</i> = &minus;1</span>!</p>`
+  },
+  {
+    id: 'bq2', label: 'Sec B Q2', section: 'Section B: Conventional',
+    title: 'Section B Q2: Logarithmic Reflection, Shift & Intercepts',
+    prompt: `Consider <span class="math"><i>f</i>(<i>x</i>) = log<sub>2</sub> <i>x</i></span>, where <span class="math"><i>x</i> &gt; 0</span>.<br>(a) <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> is reflected with respect to the <span class="math"><i>y</i></span>-axis and translated to the right by 8 units to become <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>. Express <span class="math"><i>g</i>(<i>x</i>)</span> algebraically and state its domain.<br>(b) <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span> is enlarged to 2 times along the <span class="math"><i>y</i></span>-axis and translated downwards by 4 units to become <span class="math"><i>y</i> = <i>h</i>(<i>x</i>)</span>. Write down the <span class="math"><i>x</i></span>-intercept and <span class="math"><i>y</i></span>-intercept of <span class="math"><i>y</i> = <i>h</i>(<i>x</i>)</span>.`,
+    mistake: `<p><strong>1. Spotlight Missing Bracket Error:</strong> Writing <span class="math"><i>g</i>(<i>x</i>) = log<sub>2</sub>(&minus;<i>x</i> &minus; 8)</span> instead of <span class="math">log<sub>2</sub>(&minus;(<i>x</i> &minus; 8))</span>, which makes <span class="math"><i>h</i>(0)</span> undefined in part (b)!<br><strong>2. Order of Vertical Operations in (b):</strong> Writing <span class="math">2(<i>g</i>(<i>x</i>) &minus; 4) = 2<i>g</i>(<i>x</i>) &minus; 8</span> instead of <span class="math">2<i>g</i>(<i>x</i>) &minus; 4</span>.</p>`,
+    steps: [
+      { tag: 'Part (a) Formula', phase: 'Transformation', html: `Reflecting in the <span class="math"><i>y</i></span>-axis gives <span class="math"><i>y</i> = log<sub>2</sub>(&minus;<i>x</i>)</span>. Translating right by 8 units replaces <span class="math"><i>x</i></span> by <span class="math">(<i>x</i> &minus; 8)</span>:<div class="formula-block"><i>g</i>(<i>x</i>) = log<sub>2</sub>(&minus;(<i>x</i> &minus; 8)) = log<sub>2</sub>(8 &minus; <i>x</i>)</div>` },
+      { tag: 'Part (a) Domain', phase: 'Domain', html: `Require positive logarithm input: <span class="math">8 &minus; <i>x</i> &gt; 0 &rArr; <i>x</i> &lt; 8</span> (all real numbers less than 8).` },
+      { tag: 'Part (b) x-int', phase: 'Set h(x) = 0', html: `<span class="math"><i>h</i>(<i>x</i>) = 2<i>g</i>(<i>x</i>) &minus; 4 = 2 log<sub>2</sub>(8 &minus; <i>x</i>) &minus; 4</span>. Setting <span class="math"><i>h</i>(<i>x</i>) = 0</span>:<div class="formula-block">log<sub>2</sub>(8 &minus; <i>x</i>) = 2 &rArr; 8 &minus; <i>x</i> = 2<sup>2</sup> = 4 &rArr; <i>x</i> = 4</div>` },
+      { tag: 'Part (b) y-int', phase: 'Set x = 0', html: `Setting <span class="math"><i>x</i> = 0</span>: <span class="math"><i>h</i>(0) = 2 log<sub>2</sub> 8 &minus; 4 = 2(3) &minus; 4 = 2</span>.` }
+    ],
+    altTitle: 'Sec B Q2: Key-Point & Domain Mapping',
+    altHtml: `<p>Track the domain condition <span class="math"><i>x</i> &gt; 0</span> and two integer points <span class="math">(4, 2)</span> and <span class="math">(8, 3)</span> on <span class="math"><i>y</i> = log<sub>2</sub> <i>x</i></span>:</p>
+      <p>1. <strong>Reflect in y-axis (<span class="math"><i>x</i> &mapsto; &minus;<i>x</i></span>):</strong> Every <span class="math"><i>x</i></span>-coordinate changes sign, turning <span class="math"><i>x</i> &gt; 0</span> into <span class="math"><i>x</i> &lt; 0</span>, and mapping the points to <span class="math">(&minus;4, 2)</span> and <span class="math">(&minus;8, 3)</span>.</p>
+      <p>2. <strong>Translate right by 8 (<span class="math"><i>x</i>-coordinate + 8</span>):</strong> Adding 8 to every <span class="math"><i>x</i></span>-coordinate turns <span class="math"><i>x</i> &lt; 0</span> into domain <span class="math"><i>x</i> &lt; 8</span>, and maps the points to <span class="math">(4, 2)</span> and <span class="math">(0, 3)</span> on <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>.</p>
+      <p>3. <strong>Apply <span class="math"><i>y</i> &mapsto; 2<i>y</i> &minus; 4</span>:</strong> <span class="math">(4, 2) &mapsto; (4, 0)</span> (<span class="math"><i>x</i></span>-intercept = 4) and <span class="math">(0, 3) &mapsto; (0, 2)</span> (<span class="math"><i>y</i></span>-intercept = 2)!</p>`
+  },
+  {
+    id: 'bq3', label: 'Sec B Q3', section: 'Section B: Conventional',
+    title: 'Section B Q3: Exponential Reflection & Tangent Compression',
+    prompt: `(a) In the figure, <span class="math"><i>y</i> = 2<sup><i>x</i></sup></span> undergoes a reflection with respect to one of the coordinate axes and then a vertical translation to become <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>, cutting the <span class="math"><i>y</i></span>-axis at <span class="math">(0, 3)</span>. Express <span class="math"><i>g</i>(<i>x</i>)</span> algebraically and write down its <span class="math"><i>x</i></span>-intercept.<br>(b) Describe the two transformations taking <span class="math"><i>y</i> = tan <i>x</i>&deg;</span> to <span class="math"><i>y</i> = tan(2<i>x</i>&deg;) &minus; 3</span>.`,
+    mistake: `<p><strong>1. Choosing y-axis Reflection in (a):</strong> Writing <span class="math"><i>y</i> = 2<sup>&minus;<i>x</i></sup> + 2</span>, which passes through <span class="math">(0, 3)</span> but satisfies <span class="math">2<sup>&minus;<i>x</i></sup> + 2 &gt; 2 &gt; 0</span> and has NO <span class="math"><i>x</i></span>-intercept! Also shifting by +2 instead of +4.<br><strong>2. Reversed Stretch Factor in (b):</strong> Writing "enlarged to 2 times along the x-axis" instead of "reduced to 1/2 of the original along the x-axis".</p>`,
+    steps: [
+      { tag: 'Part (a) Formula', phase: 'Reflect & Shift', html: `In the figure, <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span> bends downwards and crosses the positive <span class="math"><i>x</i></span>-axis, so <span class="math"><i>y</i> = 2<sup><i>x</i></sup></span> is reflected across the <strong>x-axis</strong> to <span class="math"><i>y</i> = &minus;2<sup><i>x</i></sup></span> (sending <span class="math">(0, 1) &rarr; (0, &minus;1)</span>), then translated upwards by 4 units to <span class="math">(0, 3)</span>:<div class="formula-block"><i>g</i>(<i>x</i>) = 4 &minus; 2<sup><i>x</i></sup></div>` },
+      { tag: 'Part (a) x-int', phase: 'Set g(x) = 0', html: `Set <span class="math">4 &minus; 2<sup><i>x</i></sup> = 0 &rArr; 2<sup><i>x</i></sup> = 4 &rArr; <i>x</i> = 2</span>.` },
+      { tag: 'Part (b) First', phase: 'Horizontal Scale', html: `The graph of <span class="math"><i>y</i> = tan <i>x</i>&deg;</span> is <strong>reduced to 1/2 of the original along the x-axis</strong>.` },
+      { tag: 'Part (b) Second', phase: 'Vertical Shift', html: `Then the resulting graph is <strong>translated downwards by 3 units</strong>. (Either order is valid.)` }
+    ],
+    altTitle: 'Sec B Q3(a): Candidate Equations & Sign Test',
+    altHtml: `<p>Test the two possible axis reflections followed by a vertical shift <span class="math">+ <i>c</i></span> using the given <span class="math"><i>y</i></span>-intercept <span class="math">(0, 3)</span>:</p>
+      <p>1. <strong>Candidate 1 (y-axis reflection):</strong> <span class="math"><i>y</i> = 2<sup>&minus;<i>x</i></sup> + <i>c</i></span>. Plugging in <span class="math">(0, 3)</span> gives <span class="math">1 + <i>c</i> = 3 &rArr; <i>c</i> = 2</span>, so <span class="math"><i>y</i> = 2<sup>&minus;<i>x</i></sup> + 2</span>. Because <span class="math">2<sup>&minus;<i>x</i></sup> &gt; 0</span> for all real <span class="math"><i>x</i></span>, <span class="math"><i>y</i> &gt; 2</span> everywhere, so it never cuts the <span class="math"><i>x</i></span>-axis (contradicting the graph!).</p>
+      <p>2. <strong>Candidate 2 (x-axis reflection):</strong> <span class="math"><i>y</i> = &minus;2<sup><i>x</i></sup> + <i>c</i></span>. Plugging in <span class="math">(0, 3)</span> gives <span class="math">&minus;1 + <i>c</i> = 3 &rArr; <i>c</i> = 4</span>, yielding <span class="math"><i>g</i>(<i>x</i>) = 4 &minus; 2<sup><i>x</i></sup></span>, which cuts the positive <span class="math"><i>x</i></span>-axis cleanly at <span class="math"><i>x</i> = 2</span>.</p>`
+  },
+  {
+    id: 'bq4', label: 'Sec B Q4', section: 'Section B: Conventional',
+    title: 'Section B Q4: Quadratic Vertex Form & Composite Transformation',
+    prompt: `Consider <span class="math"><i>f</i>(<i>x</i>) = &minus;3(<i>x</i> &minus; 1)<sup>2</sup> + 18</span>. Let <span class="math"><i>g</i>(<i>x</i>) = (1/3)<i>f</i>(7 &minus; 2<i>x</i>) &minus; 4</span>.<br>(a) Express <span class="math"><i>g</i>(<i>x</i>)</span> in vertex form <span class="math"><i>a</i>(<i>x</i> &minus; <i>h</i>)<sup>2</sup> + <i>k</i></span> and write down the coordinates of the vertex of <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span>.<br>(b) <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span> is translated vertically to become <span class="math"><i>y</i> = <i>p</i>(<i>x</i>)</span>. If <span class="math"><i>y</i> = <i>p</i>(<i>x</i>)</span> touches the <span class="math"><i>x</i></span>-axis, write down <span class="math"><i>p</i>(<i>x</i>)</span> in vertex form.`,
+    mistake: `<p><strong>1. Forgetting to Square the Factor &minus;2:</strong> Simplifying <span class="math">&minus;(6 &minus; 2<i>x</i>)<sup>2</sup></span> into <span class="math">&minus;2(<i>x</i> &minus; 3)<sup>2</sup></span> or <span class="math">+4(<i>x</i> &minus; 3)<sup>2</sup></span> instead of <span class="math">&minus;(&minus;2)<sup>2</sup>(<i>x</i> &minus; 3)<sup>2</sup> = &minus;4(<i>x</i> &minus; 3)<sup>2</sup></span>!<br><strong>2. Distribution Slip:</strong> Forgetting to multiply <span class="math">+18</span> by <span class="math">1/3</span>.</p>`,
+    steps: [
+      { tag: 'Part (a) Sub', phase: 'Substitute', html: `Substitute <span class="math">(7 &minus; 2<i>x</i>)</span> for <span class="math"><i>x</i></span> in <span class="math"><i>f</i>(<i>x</i>)</span>:<div class="formula-block"><i>g</i>(<i>x</i>) = (1/3)[&minus;3((7 &minus; 2<i>x</i>) &minus; 1)<sup>2</sup> + 18] &minus; 4</div>` },
+      { tag: 'Part (a) Simplify', phase: 'Vertex Form', html: `Distribute <span class="math">1/3</span> and factor out <span class="math">&minus;2</span> inside the square:<div class="formula-block"><i>g</i>(<i>x</i>) = &minus;(6 &minus; 2<i>x</i>)<sup>2</sup> + 6 &minus; 4 = &minus;[&minus;2(<i>x</i> &minus; 3)]<sup>2</sup> + 2 = &minus;4(<i>x</i> &minus; 3)<sup>2</sup> + 2</div>` },
+      { tag: 'Part (a) Vertex', phase: 'Coordinates', html: `Coordinates of the vertex <span class="math">= (3, 2)</span>.` },
+      { tag: 'Part (b)', phase: 'Touch x-axis', html: `Translating vertically so the parabola touches the <span class="math"><i>x</i></span>-axis shifts the vertex <span class="math">(3, 2)</span> to <span class="math">(3, 0)</span>: <span class="math"><i>p</i>(<i>x</i>) = &minus;4(<i>x</i> &minus; 3)<sup>2</sup></span>.` }
+    ],
+    altTitle: 'Sec B Q4(a): Vertex Input-Matching Check',
+    altHtml: `<p>Since <span class="math"><i>f</i>(<i>u</i>) = &minus;3(<i>u</i> &minus; 1)<sup>2</sup> + 18</span> has its vertex at <span class="math"><i>u</i> = 1</span> with value <span class="math">18</span>:</p>
+      <p>1. <strong>New Vertex x-coordinate:</strong> Set inner input <span class="math">7 &minus; 2<i>x</i> = 1 &rArr; 2<i>x</i> = 6 &rArr; <i>x</i> = 3</span>.</p>
+      <p>2. <strong>New Vertex y-coordinate:</strong> <span class="math"><i>y</i> = (1/3)(18) &minus; 4 = 6 &minus; 4 = 2</span>. So vertex is <span class="math">(3, 2)</span>.</p>
+      <p>3. <strong>Leading Coefficient a:</strong> Scaling <span class="math"><i>u</i> = &minus;2<i>x</i> + 7</span> multiplies <span class="math"><i>x</i><sup>2</sup></span> by <span class="math">(&minus;2)<sup>2</sup> = 4</span>, and outer <span class="math">1/3</span> gives <span class="math"><i>a</i> = (1/3)(&minus;3)(4) = &minus;4</span>. Hence <span class="math"><i>g</i>(<i>x</i>) = &minus;4(<i>x</i> &minus; 3)<sup>2</sup> + 2</span>.</p>`
+  },
+  {
+    id: 'bq5', label: 'Sec B Q5', section: 'Section B: Conventional',
+    title: 'Section B Q5: Completing the Square, Transformation & Centres of Triangle',
+    prompt: `Let <span class="math"><i>f</i>(<i>x</i>) = 2<i>x</i><sup>2</sup> &minus; 8<i>kx</i> + 8<i>k</i><sup>2</sup> + 6</span> (<span class="math"><i>k</i> &gt; 2</span>) with vertex <span class="math"><i>P</i></span>. Reflecting <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> in the <span class="math"><i>y</i></span>-axis and translating right by 8 units gives <span class="math"><i>y</i> = <i>g</i>(<i>x</i>)</span> with vertex <span class="math"><i>Q</i></span>.<br>(a) Using completing the square, express the coordinates of <span class="math"><i>P</i></span> in terms of <span class="math"><i>k</i></span>.<br>(b) Write down the coordinates of <span class="math"><i>Q</i></span> in terms of <span class="math"><i>k</i></span>.<br>(c) The circumcentre of <span class="math">&Delta;<i>OPQ</i></span> is <span class="math"><i>U</i>(4, 2)</span>. (i) Find <span class="math"><i>k</i></span>. (ii) Find the orthocentre <span class="math"><i>H</i></span> of <span class="math">&Delta;<i>OPQ</i></span>, and determine whether <span class="math"><i>O, P, Q, H</i></span> are concyclic.`,
+    mistake: `<p><strong>1. Completing the Square Factor Error:</strong> Writing <span class="math">2(<i>x</i> &minus; 2<i>k</i>)<sup>2</sup> + 4<i>k</i><sup>2</sup> + 6</span> (forgetting to multiply <span class="math">&minus;4<i>k</i><sup>2</sup></span> by 2).<br><strong>2. Missing Bracket in (b):</strong> Getting <span class="math"><i>Q</i>(&minus;2<i>k</i> &minus; 8, 6)</span> instead of <span class="math">(8 &minus; 2<i>k</i>, 6)</span>.<br><strong>3. Failing to Reject k = 1 in (c)(i)</strong> or confusing altitudes with perpendicular bisectors in (c)(ii).</p>`,
+    steps: [
+      { tag: 'Part (a)', phase: 'Complete Square', html: `<span class="math"><i>f</i>(<i>x</i>) = 2(<i>x</i><sup>2</sup> &minus; 4<i>kx</i> + 4<i>k</i><sup>2</sup> &minus; 4<i>k</i><sup>2</sup>) + 8<i>k</i><sup>2</sup> + 6 = 2(<i>x</i> &minus; 2<i>k</i>)<sup>2</sup> + 6 &rArr; <i>P</i> = (2<i>k</i>, 6)</span>.` },
+      { tag: 'Part (b)', phase: 'Transform Vertex', html: `Reflect <span class="math"><i>P</i>(2<i>k</i>, 6)</span> across <span class="math"><i>y</i></span>-axis to <span class="math">(&minus;2<i>k</i>, 6)</span>, then add 8 to <span class="math"><i>x</i></span>: <span class="math"><i>Q</i> = (8 &minus; 2<i>k</i>, 6)</span>.` },
+      { tag: 'Part (c)(i)', phase: 'Circumcentre', html: `Since circumcentre <span class="math"><i>U</i>(4, 2)</span> satisfies <span class="math"><i>UP</i> = <i>UO</i></span>:<div class="formula-block">(2<i>k</i> &minus; 4)<sup>2</sup> + (6 &minus; 2)<sup>2</sup> = 4<sup>2</sup> + 2<sup>2</sup> &rArr; (2<i>k</i> &minus; 4)<sup>2</sup> = 4</div>Thus <span class="math"><i>k</i> = 3</span> or <span class="math"><i>k</i> = 1</span> (rejected since <span class="math"><i>k</i> &gt; 2</span>).` },
+      { tag: 'Part (c)(ii) Find H', phase: 'Orthocentre', html: `With <span class="math"><i>k</i> = 3</span>, <span class="math"><i>P</i>(6, 6)</span> and <span class="math"><i>Q</i>(2, 6)</span>. <span class="math"><i>PQ</i></span> is horizontal (<span class="math"><i>y</i> = 6</span>), so altitude from <span class="math"><i>O</i>(0, 0)</span> is <span class="math"><i>x</i> = 0</span>. Slope of <span class="math"><i>OP</i> = 1</span>, so altitude from <span class="math"><i>Q</i>(2, 6)</span> is <span class="math"><i>y</i> &minus; 6 = &minus;1(<i>x</i> &minus; 2) &rArr; <i>y</i> = &minus;<i>x</i> + 8</span>. At <span class="math"><i>x</i> = 0</span>, <span class="math"><i>H</i> = (0, 8)</span>.` },
+      { tag: 'Part (c)(ii) Claim', phase: 'Concyclic Check', html: `Circumradius <span class="math"><i>UO</i> = &radic;(4<sup>2</sup> + 2<sup>2</sup>) = &radic;20</span>, whereas <span class="math"><i>UH</i> = &radic;(4<sup>2</sup> + (2 &minus; 8)<sup>2</sup>) = &radic;52 &ne; <i>UO</i></span>. Hence <span class="math"><i>H</i></span> does not lie on the circumcircle of <span class="math">&Delta;<i>OPQ</i></span>; <span class="math"><i>O, P, Q, H</i></span> are <strong>not concyclic</strong> (Disagree).` }
+    ],
+    altTitle: 'Sec B Q5(c): Slope of Perpendicular Bisector & Angles in Same Segment',
+    altHtml: `<p><strong>Alternative for (c)(i) via Perpendicular Bisector of OP:</strong></p>
+      <p>Midpoint of <span class="math"><i>O</i>(0, 0)</span> and <span class="math"><i>P</i>(2<i>k</i>, 6)</span> is <span class="math"><i>M</i>(<i>k</i>, 3)</span>. Since circumcentre <span class="math"><i>U</i>(4, 2)</span> lies on the perpendicular bisector of <span class="math"><i>OP</i></span>, <span class="math"><i>UM</i> &perp; <i>OP</i></span>:</p>
+      <div class="formula-block">[(3 &minus; 2)/(<i>k</i> &minus; 4)] &times; [6/(2<i>k</i>)] = &minus;1 &rArr; 3 = &minus;<i>k</i>(<i>k</i> &minus; 4) &rArr; <i>k</i><sup>2</sup> &minus; 4<i>k</i> + 3 = 0</div>
+      <p>Solving gives <span class="math"><i>k</i> = 3</span> or <span class="math"><i>k</i> = 1</span> (rejected since <span class="math"><i>k</i> &gt; 2</span>).</p>
+      <p><strong>Alternative for (c)(ii) Concyclic Test via Circle Theorems:</strong></p>
+      <p>Both <span class="math"><i>O</i>(0, 0)</span> and <span class="math"><i>Q</i>(2, 6)</span> lie on the same side of line <span class="math"><i>HP</i></span> (<span class="math"><i>x</i> + 3<i>y</i> &minus; 24 = 0</span>; in fact <span class="math"><i>Q</i></span> lies strictly inside <span class="math">&Delta;<i>OHP</i></span>!). Since <span class="math"><i>OP</i></span> has slope 1 (<span class="math">45&deg;</span> from the positive <span class="math"><i>y</i></span>-axis <span class="math"><i>OH</i></span>), <span class="math">&ang;<i>HOP</i> = 45&deg;</span>. Meanwhile, <span class="math"><i>QP</i></span> is horizontal and <span class="math"><i>QH</i></span> has slope <span class="math">&minus;1</span>, so <span class="math">&ang;<i>HQP</i> = 135&deg; &ne; 45&deg; = &ang;<i>HOP</i></span>. By the converse of angles in the same segment, <span class="math"><i>O, P, Q, H</i></span> are not concyclic.</p>`
+  }
+];
+
+/* =========================================================================
+   QUESTION EXPLORER STATE & CONTROLS
+   ========================================================================= */
+let currentQIdx = 0;
+let visibleStepCount = 1;
+let showMistakeOverlay = true;
+let qAnimProgress = 1.0;
+let qAnimId = null;
+let bq1C = 4.0;
+let bq3Part = 'a';
+let bq5K = 3.0;
+
+function initQuestionNav() {
+  const nav = document.getElementById('qNav');
+  nav.innerHTML = QUESTIONS.map((q, idx) =>
+    `<button class="q-pill ${idx === 0 ? 'active' : ''}" onclick="selectQuestion(${idx})">${q.label}</button>`
+  ).join('');
+  selectQuestion(0);
+}
+
+function selectQuestion(idx) {
+  if (qAnimId) { cancelAnimationFrame(qAnimId); qAnimId = null; }
+  currentQIdx = idx;
+  visibleStepCount = 1;
+  qAnimProgress = 1.0;
+  showMistakeOverlay = true;
+
+  document.querySelectorAll('.q-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+  const q = QUESTIONS[idx];
+  document.getElementById('qSectionBadge').textContent = q.section;
+  document.getElementById('qTitle').textContent = q.title;
+  document.getElementById('qPrompt').innerHTML = q.prompt;
+  document.getElementById('qMistakeText').innerHTML = q.mistake;
+
+  renderStepsUI();
+  renderVisControls();
+  renderCurrentQuestionCanvas();
+}
+
+function renderStepsUI() {
+  const q = QUESTIONS[currentQIdx];
+  const container = document.getElementById('qSteps');
+  container.innerHTML = q.steps.map((s, i) => `
+    <div class="step-item ${i < visibleStepCount ? 'visible' : ''}">
+      <div class="step-header">
+        <span>${s.tag}</span>
+        <span class="phase-tag">${s.phase}</span>
+      </div>
+      <div>${s.html}</div>
+    </div>
+  `).join('');
+  document.getElementById('nextStepBtn').disabled = visibleStepCount >= q.steps.length;
+}
+
+function revealNextStep() {
+  const q = QUESTIONS[currentQIdx];
+  if (visibleStepCount < q.steps.length) {
+    visibleStepCount++;
+    renderStepsUI();
+  }
+}
+function revealAllSteps() {
+  visibleStepCount = QUESTIONS[currentQIdx].steps.length;
+  renderStepsUI();
+}
+function resetSteps() {
+  visibleStepCount = 1;
+  renderStepsUI();
+}
+
+function openQuestionAltModal() {
+  const q = QUESTIONS[currentQIdx];
+  openModal(q.altTitle, q.altHtml);
+}
+
+function playQuestionAnimation() {
+  if (qAnimId) cancelAnimationFrame(qAnimId);
+  const start = performance.now();
+  const dur = 1400;
+  function tick(now) {
+    const u = Math.min(1, (now - start) / dur);
+    qAnimProgress = 1 - Math.pow(1 - u, 3);
+    renderCurrentQuestionCanvas();
+    if (u < 1) qAnimId = requestAnimationFrame(tick);
+    else qAnimId = null;
+  }
+  qAnimId = requestAnimationFrame(tick);
+}
+
+function toggleMistakeCurve() {
+  showMistakeOverlay = !showMistakeOverlay;
+  renderVisControls();
+  renderCurrentQuestionCanvas();
+}
+
+function renderVisControls() {
+  const q = QUESTIONS[currentQIdx];
+  const ctrl = document.getElementById('qVisControls');
+  if (q.id === 'bq1') {
+    ctrl.innerHTML = `
+      <button class="btn btn-primary" onclick="bq1C=4;document.getElementById('cSlider').value=4;document.getElementById('cVal').textContent='4.0';renderCurrentQuestionCanvas()">Set y = 4 (Part b)</button>
+      <label style="font-size:0.84rem; font-weight:600;">Horizontal Line y = c: <span id="cVal">${bq1C.toFixed(1)}</span></label>
+      <input type="range" id="cSlider" min="-2" max="6" step="0.1" value="${bq1C}" oninput="bq1C=parseFloat(this.value);document.getElementById('cVal').textContent=bq1C.toFixed(1);renderCurrentQuestionCanvas()">
+    `;
+  } else if (q.id === 'bq3') {
+    ctrl.innerHTML = `
+      <button class="btn ${bq3Part === 'a' ? 'btn-primary' : ''}" onclick="bq3Part='a';renderVisControls();renderCurrentQuestionCanvas()">Part (a): y = 4 &minus; 2&#739;</button>
+      <button class="btn ${bq3Part === 'b' ? 'btn-primary' : ''}" onclick="bq3Part='b';renderVisControls();renderCurrentQuestionCanvas()">Part (b): y = tan(2x&deg;) &minus; 3</button>
+      <button class="btn btn-danger ${showMistakeOverlay ? 'active' : ''}" onclick="toggleMistakeCurve()">Mistake Curve</button>
+    `;
+  } else if (q.id === 'bq5') {
+    ctrl.innerHTML = `
+      <button class="btn btn-primary" onclick="bq5K=3;document.getElementById('kSlider').value=3;document.getElementById('kVal').textContent='3.0';renderCurrentQuestionCanvas()">Lock Circumcentre k = 3</button>
+      <label style="font-size:0.84rem; font-weight:600;">Parameter k = <span id="kVal">${bq5K.toFixed(1)}</span></label>
+      <input type="range" id="kSlider" min="2.1" max="4.5" step="0.1" value="${bq5K}" oninput="bq5K=parseFloat(this.value);document.getElementById('kVal').textContent=bq5K.toFixed(1);renderCurrentQuestionCanvas()">
+    `;
+  } else {
+    ctrl.innerHTML = `
+      <button class="btn btn-primary" onclick="playQuestionAnimation()">&#9654; Animate Transformation</button>
+      <button class="btn btn-danger ${showMistakeOverlay ? 'active' : ''}" onclick="toggleMistakeCurve()">
+        ${showMistakeOverlay ? 'Hide Mistake Curve' : 'Show Mistake Curve'}
+      </button>
+    `;
+  }
+}
+
+/* =========================================================================
+   PER-QUESTION GRAPH RENDERERS
+   ========================================================================= */
+function setLegend(items) {
+  document.getElementById('qLegend').innerHTML = items.map(it =>
+    `<span class="legend-item"><span class="swatch" style="background:${it.c};"></span> ${it.t}</span>`
+  ).join('');
+}
+
+function renderCurrentQuestionCanvas() {
+  const canvas = document.getElementById('qCanvas');
+  if (!canvas || canvas.offsetParent === null) return;
+  const q = QUESTIONS[currentQIdx];
+  const t = qAnimProgress;
+
+  if (q.id === 'mc1') {
+    const p = setupPlot(canvas, -5, 5, -3, 8, false);
+    drawGridAndAxes(p, 1, 2);
+    plotCurve(p, x => 4 - 2 * x, '#94a3b8', 2, [4, 4]);
+    plotCurve(p, x => 4 + 2 * x, '#7e22ce', 2, [2, 3]);
+    const shift = 2 * t;
+    plotCurve(p, x => 2 * x + 4 + shift, '#15803d', 2.8);
+    drawPoint(p, -(4 + shift) / 2, 0, '#15803d', '(-3, 0)', -38, -10);
+    if (showMistakeOverlay) {
+      plotCurve(p, x => 2 * x - 2, '#dc2626', 2, [6, 4]);
+      drawPoint(p, 1, 0, '#dc2626', 'Mistake C (1, 0)', 6, 15);
+    }
+    setLegend([
+      { c: '#94a3b8', t: 'f(x) = 4 - 2x' },
+      { c: '#7e22ce', t: 'Reflected: 2x + 4' },
+      { c: '#15803d', t: 'g(x) = 2x + 6' },
+      { c: '#dc2626', t: 'Mistake -f(x)+2 = 2x - 2' }
+    ]);
+  }
+  else if (q.id === 'mc2') {
+    const p = setupPlot(canvas, -1.5, 5, -2, 2.5, false);
+    drawGridAndAxes(p, 1, 1);
+    const maxShade = 3 * t;
+    if (maxShade > 0.02) {
+      p.ctx.save();
+      p.ctx.fillStyle = 'rgba(21, 128, 61, 0.14)';
+      p.ctx.fillRect(p.toX(0), p.pad.t, p.toX(maxShade) - p.toX(0), p.ph);
+      p.ctx.restore();
+    }
+    if (showMistakeOverlay) {
+      p.ctx.save();
+      p.ctx.fillStyle = 'rgba(220, 38, 38, 0.10)';
+      p.ctx.fillRect(p.toX(-1.5), p.pad.t, p.toX(0) - p.toX(-1.5), p.ph);
+      p.ctx.fillStyle = '#b91c1c';
+      p.ctx.font = 'bold 11px sans-serif';
+      p.ctx.fillText('Undefined (x <= 0)!', p.toX(-1.42), p.toY(1.2));
+      p.ctx.restore();
+    }
+    drawVLine(p, 0, '#dc2626', [4, 4], 'Domain: x > 0');
+    drawHLine(p, -1, '#2563eb', [], 'y = -1');
+    plotCurve(p, x => -Math.log(x) / Math.log(3), '#15803d', 2.8, [], 0.04, 5);
+    drawPoint(p, 1, 0, '#334155', '(1, 0)', 6, -6);
+    drawPoint(p, 3, -1, '#2563eb', '(3, -1)', 6, -8);
+    setLegend([
+      { c: '#15803d', t: 'y = log_a x (0 < x < 3 above y = -1)' },
+      { c: '#2563eb', t: 'Line y = -1' },
+      { c: '#dc2626', t: 'Domain boundary x = 0 (requires x > 0)' }
+    ]);
+  }
+  else if (q.id === 'mc3') {
+    const p = setupPlot(canvas, -3.5, 2.5, -2, 30, false);
+    drawGridAndAxes(p, 1, 5);
+    plotCurve(p, x => Math.pow(5, x), '#94a3b8', 2.2, [4, 4]);
+    const shift = 2 * t;
+    plotCurve(p, x => Math.pow(5, x + shift), '#15803d', 3.0);
+    drawPoint(p, 0, Math.pow(5, shift), '#15803d', '(0, ' + Math.round(Math.pow(5, shift)) + ')', 7, 4);
+    drawPoint(p, -shift, 1, '#2563eb', '(' + (-shift).toFixed(1) + ', 1)', -48, -8);
+    if (showMistakeOverlay) {
+      plotCurve(p, x => Math.pow(5, x / 25), '#dc2626', 2.2, [6, 4]);
+    }
+    setLegend([
+      { c: '#94a3b8', t: 'Original y = 5^x' },
+      { c: '#15803d', t: 'I & II: 5^(x+2) = 25(5^x) [Identical!]' },
+      { c: '#dc2626', t: 'Mistake III: y = 5^(x/25)' }
+    ]);
+  }
+  else if (q.id === 'mc4') {
+    const p = setupPlot(canvas, -40, 560, -1.4, 1.4, false);
+    drawGridAndAxes(p, 120, 0.5, '\u00B0');
+    plotCurve(p, x => Math.cos(x * Math.PI / 180), '#94a3b8', 1.8, [4, 4]);
+    const k = 1 + (0.5 - 1) * t;
+    const th = 30 * t;
+    plotCurve(p, x => Math.cos((k * x + th) * Math.PI / 180), '#15803d', 2.8);
+    drawPoint(p, 120, 0, '#15803d', '120\u00B0 (down)', 5, -9);
+    drawPoint(p, 480, 0, '#15803d', '480\u00B0 (up)', -48, 16);
+    if (showMistakeOverlay) {
+      plotCurve(p, x => Math.cos((0.5 * x - 30) * Math.PI / 180), '#dc2626', 2, [6, 4]);
+      drawPoint(p, 240, 0, '#dc2626', 'Option A (240\u00B0)', 4, -8);
+    }
+    setLegend([
+      { c: '#94a3b8', t: 'y = cos x\u00B0' },
+      { c: '#15803d', t: 'Option B: cos(0.5x\u00B0 + 30\u00B0)' },
+      { c: '#dc2626', t: 'Mistake A: cos(0.5x\u00B0 - 30\u00B0)' }
+    ]);
+  }
+  else if (q.id === 'mc5') {
+    const p = setupPlot(canvas, -19, 15, -10, 10, false);
+    drawGridAndAxes(p, 4, 4);
+    const fBase = x => (x + 6) * (x - 12) / 9; // (-6,0), (12,0), (0,-8)
+    plotCurve(p, fBase, '#94a3b8', 2, [4, 4]);
+    drawPoint(p, -6, 0, '#64748b', '(-6,0)', -34, 14);
+    drawPoint(p, 12, 0, '#64748b', '(12,0)', 4, 14);
+    drawPoint(p, 0, -8, '#64748b', '(0,-8)', 6, 4);
+
+    const hScale = 1 + (3 - 1) * t;
+    const vScale = 1 + (-0.5 - 1) * t;
+    plotCurve(p, x => vScale * fBase(hScale * x), '#15803d', 2.8);
+    if (t > 0.98) {
+      drawPoint(p, -2, 0, '#15803d', '(-2, 0)', -36, -8);
+      drawPoint(p, 4, 0, '#15803d', '(4, 0)', 6, -8);
+      drawPoint(p, 0, 4, '#15803d', '(0, 4)', 6, -6);
+    }
+    if (showMistakeOverlay) {
+      plotCurve(p, x => -0.5 * fBase(x / 3), '#dc2626', 2, [6, 4]);
+      drawPoint(p, -18, 0, '#dc2626', 'Mistake (-18, 0)', 4, -9);
+    }
+    setLegend([
+      { c: '#94a3b8', t: 'y = f(x) through (-6,0), (12,0), (0,-8)' },
+      { c: '#15803d', t: 'g(x) = -0.5 f(3x) -> (-2,0), (4,0), (0,4)' },
+      { c: '#dc2626', t: 'Mistake B: Enlarge x by 3' }
+    ]);
+  }
+  else if (q.id === 'bq1') {
+    const p = setupPlot(canvas, -3, 3, -2.5, 6.5, false);
+    drawGridAndAxes(p, 1, 2);
+    const cubic = x => x * x * x - 3 * x + 2;
+    plotCurve(p, cubic, '#1d4ed8', 2.8);
+    drawPoint(p, 0, 2, '#1d4ed8', '(0, 2)', 6, 12);
+    drawHLine(p, bq1C, '#dc2626', [], 'y = ' + bq1C.toFixed(1));
+
+    const roots = [];
+    for (let i = -300; i <= 300; i++) {
+      const x1 = i / 100, x2 = (i + 1) / 100;
+      const y1 = cubic(x1) - bq1C, y2 = cubic(x2) - bq1C;
+      if (Math.abs(y1) < 1e-4) roots.push(x1);
+      else if (y1 * y2 < 0) roots.push(x1 - y1 * (x2 - x1) / (y2 - y1));
+    }
+    const uniqueRoots = [];
+    roots.forEach(r => {
+      if (!uniqueRoots.some(u => Math.abs(u - r) < 0.06)) uniqueRoots.push(r);
+    });
+    uniqueRoots.forEach(r => {
+      drawPoint(p, r, bq1C, '#dc2626', 'x=' + (Math.round(r * 100) / 100), -14, -10);
+    });
+
+    p.ctx.save();
+    p.ctx.fillStyle = (bq1C > 0 && bq1C < 4) ? '#15803d' : '#b45309';
+    p.ctx.font = 'bold 12px sans-serif';
+    p.ctx.fillText('Distinct real roots at y = ' + bq1C.toFixed(1) + ': ' + uniqueRoots.length, p.pad.l + 10, p.pad.t + 18);
+    p.ctx.restore();
+
+    setLegend([
+      { c: '#1d4ed8', t: 'y = x^3 - 3x + 2' },
+      { c: '#dc2626', t: 'Line y = c (3 distinct roots when 0 < c < 4)' }
+    ]);
+  }
+  else if (q.id === 'bq2') {
+    const p = setupPlot(canvas, -11, 10, -5, 5, false);
+    drawGridAndAxes(p, 2, 2);
+    plotCurve(p, x => Math.log2(x), '#94a3b8', 1.8, [4, 4], 0.04, 10);
+    plotCurve(p, x => Math.log2(8 - x), '#2563eb', 2.2, [3, 3], -11, 7.96);
+    const vStretch = 1 + 1 * t;
+    const vShift = -4 * t;
+    plotCurve(p, x => vStretch * Math.log2(8 - x) + vShift, '#15803d', 2.8, [], -11, 7.96);
+    drawVLine(p, 8, '#15803d', [5, 4], 'Domain: x < 8');
+    if (t > 0.98) {
+      drawPoint(p, 4, 0, '#15803d', '(4, 0)', 5, 14);
+      drawPoint(p, 0, 2, '#15803d', '(0, 2)', 6, -6);
+    }
+    if (showMistakeOverlay) {
+      plotCurve(p, x => Math.log2(-x - 8), '#dc2626', 2.2, [6, 4], -11, -8.04);
+      drawVLine(p, -8, '#dc2626', [4, 4], 'Mistake: x < -8');
+    }
+    setLegend([
+      { c: '#94a3b8', t: 'f(x) = log_2 x' },
+      { c: '#2563eb', t: 'g(x) = log_2(8 - x)' },
+      { c: '#15803d', t: 'h(x) = 2 log_2(8 - x) - 4' },
+      { c: '#dc2626', t: 'Mistake log_2(-x - 8)' }
+    ]);
+  }
+  else if (q.id === 'bq3') {
+    if (bq3Part === 'a') {
+      const p = setupPlot(canvas, -3, 3.5, -2.5, 5.5, false);
+      drawGridAndAxes(p, 1, 1);
+      plotCurve(p, x => Math.pow(2, x), '#2563eb', 2.2, [4, 4]);
+      drawPoint(p, 0, 1, '#2563eb', '(0, 1)', 6, 12);
+      plotCurve(p, x => -Math.pow(2, x), '#7e22ce', 1.8, [2, 3]);
+      drawPoint(p, 0, -1, '#7e22ce', '(0, -1)', 6, 12);
+      plotCurve(p, x => 4 - Math.pow(2, x), '#15803d', 2.8);
+      drawPoint(p, 0, 3, '#15803d', '(0, 3)', 6, -6);
+      drawPoint(p, 2, 0, '#15803d', '(2, 0)', 6, -8);
+      if (showMistakeOverlay) {
+        plotCurve(p, x => Math.pow(2, -x) + 2, '#dc2626', 2.2, [6, 4]);
+      }
+      setLegend([
+        { c: '#2563eb', t: 'y = 2^x' },
+        { c: '#7e22ce', t: 'Reflected in x-axis: y = -2^x' },
+        { c: '#15803d', t: 'g(x) = 4 - 2^x' },
+        { c: '#dc2626', t: 'Mistake: y = 2^(-x) + 2 (never cuts x-axis)' }
+      ]);
+    } else {
+      const p = setupPlot(canvas, -85, 85, -6, 3, false);
+      drawGridAndAxes(p, 45, 2, '\u00B0');
+      plotCurve(p, x => Math.tan(x * Math.PI / 180), '#94a3b8', 2, [4, 4], -82, 82);
+      drawPoint(p, 45, 1, '#64748b', '(45\u00B0, 1)', 5, -6);
+      plotCurve(p, x => Math.tan(2 * x * Math.PI / 180) - 3, '#15803d', 2.6, [], -42, 42);
+      drawPoint(p, 0, -3, '#15803d', '(0\u00B0, -3)', 6, 13);
+      drawPoint(p, 22.5, -2, '#15803d', '(22.5\u00B0, -2)', 6, -6);
+      if (showMistakeOverlay) {
+        plotCurve(p, x => Math.tan(0.5 * x * Math.PI / 180) - 3, '#dc2626', 2, [6, 4], -85, 85);
+      }
+      setLegend([
+        { c: '#94a3b8', t: 'y = tan x\u00B0 (passes through (45\u00B0, 1))' },
+        { c: '#15803d', t: 'y = tan(2x\u00B0) - 3 (reduced to 1/2 along x-axis)' },
+        { c: '#dc2626', t: 'Mistake: Enlarged 2x along x-axis' }
+      ]);
+    }
+  }
+  else if (q.id === 'bq4') {
+    const p = setupPlot(canvas, -1.5, 5.5, -8, 20, false);
+    drawGridAndAxes(p, 1, 4);
+    plotCurve(p, x => -3 * Math.pow(x - 1, 2) + 18, '#94a3b8', 2, [4, 4]);
+    drawPoint(p, 1, 18, '#64748b', '(1, 18)', 6, 4);
+    plotCurve(p, x => -4 * Math.pow(x - 3, 2) + 2, '#2563eb', 2.6);
+    drawPoint(p, 3, 2, '#2563eb', 'g vertex (3, 2)', 7, -6);
+    plotCurve(p, x => -4 * Math.pow(x - 3, 2), '#15803d', 2.6);
+    drawPoint(p, 3, 0, '#15803d', 'p vertex (3, 0)', 7, 14);
+    if (showMistakeOverlay) {
+      plotCurve(p, x => -2 * Math.pow(x - 3, 2) + 2, '#dc2626', 2, [6, 4]);
+    }
+    setLegend([
+      { c: '#94a3b8', t: 'f(x) = -3(x-1)^2 + 18' },
+      { c: '#2563eb', t: 'g(x) = -4(x-3)^2 + 2' },
+      { c: '#15803d', t: 'p(x) = -4(x-3)^2' },
+      { c: '#dc2626', t: 'Mistake: -2(x-3)^2 + 2' }
+    ]);
+  }
+  else if (q.id === 'bq5') {
+    const p = setupPlot(canvas, -2.5, 9.5, -2.8, 9.2, true);
+    drawGridAndAxes(p, 2, 2);
+    const k = bq5K;
+    const Px = 2 * k, Py = 6;
+    const Qx = 8 - 2 * k, Qy = 6;
+    const Ux = 4, Uy = 2;
+    const ctx = p.ctx;
+
+    // Circumcircle centered at U(4, 2) with radius UO = sqrt(20)
+    const rPx = Math.hypot(p.toX(Ux) - p.toX(0), p.toY(Uy) - p.toY(0));
+    ctx.save();
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.arc(p.toX(Ux), p.toY(Uy), rPx, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Triangle OPQ
+    ctx.save();
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.09)';
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(p.toX(0), p.toY(0));
+    ctx.lineTo(p.toX(Px), p.toY(Py));
+    ctx.lineTo(p.toX(Qx), p.toY(Qy));
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    const Hy = 6 + (k / 3) * (8 - 2 * k);
+    ctx.save();
+    ctx.strokeStyle = '#15803d';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(p.toX(0), p.toY(0)); ctx.lineTo(p.toX(0), p.toY(Math.max(6, Hy)));
+    ctx.moveTo(p.toX(Qx), p.toY(Qy)); ctx.lineTo(p.toX(0), p.toY(Hy));
+    ctx.stroke();
+
+    ctx.strokeStyle = '#dc2626';
+    ctx.setLineDash([]);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(p.toX(Ux), p.toY(Uy));
+    ctx.lineTo(p.toX(0), p.toY(Hy));
+    ctx.stroke();
+    ctx.restore();
+
+    drawPoint(p, 0, 0, '#0f172a', 'O(0,0)', -42, 14);
+    drawPoint(p, Px, Py, '#1d4ed8', 'P(' + Px.toFixed(1) + ', 6)', 6, -6);
+    drawPoint(p, Qx, Qy, '#7e22ce', 'Q(' + Qx.toFixed(1) + ', 6)', -52, -8);
+    drawPoint(p, Ux, Uy, '#2563eb', 'U(4,2)', 7, 12);
+    drawPoint(p, 0, Hy, '#dc2626', 'H(0, ' + Hy.toFixed(1) + ')', 7, -4);
+
+    const distUP = Math.hypot(Px - Ux, Py - Uy);
+    const distUO = Math.sqrt(20);
+    const distUH = Math.hypot(0 - Ux, Hy - Uy);
+    ctx.save();
+    ctx.font = 'bold 11.5px sans-serif';
+    ctx.fillStyle = Math.abs(k - 3) < 0.05 ? '#15803d' : '#b45309';
+    ctx.fillText(
+      'UO = ' + distUO.toFixed(2) + ', UP = ' + distUP.toFixed(2) + ', UH = ' + distUH.toFixed(2) + (Math.abs(k - 3) < 0.05 ? ' (UH != UO: Not Concyclic!)' : ''),
+      p.pad.l + 8, p.pad.t + 16
+    );
+    ctx.restore();
+
+    setLegend([
+      { c: '#2563eb', t: 'Circle (centre U, radius UO = sqrt(20))' },
+      { c: '#15803d', t: 'Altitudes meeting at H' },
+      { c: '#dc2626', t: 'UH = sqrt(52) != UO (H outside circle)' }
+    ]);
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('panel-spotlight').classList.contains('active')) renderSpotlight();
+  else renderCurrentQuestionCanvas();
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  initQuestionNav();
+  renderSpotlight();
+});
+</script>
+</body>
+</html>
